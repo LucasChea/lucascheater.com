@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who is Lucas Cheater?</title>
+
+
+<style>
+  :root{
+    --bg:#0F172A;     
+    --card:#1E293B;     
+    --line:#334155;     
+    --cyan:#22D3EE;     
+    --violet:#A78BFA;  
+    --text:#E2E8F0;      
+    --muted:#94A3B8;     
+    --radius:16px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Roboto","Open Sans",Arial,sans-serif; font-size:16px; line-height:1.6;
+  }
+  h1,h2,h3{font-family:"Montserrat","Poppins",Arial,sans-serif; line-height:1.2; margin:0}
+  p{margin:0 0 .8em}
+  a{color:var(--cyan)}
+  a:focus-visible,.btn:focus-visible{outline:3px solid var(--violet); outline-offset:3px}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 20px}
+
+/* ===================== Navigation =========================*/
+  .nav{position:sticky; top:0; z-index:10; background:rgba(30,41,59,.95); border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex; align-items:center; justify-content:space-between; height:56px}
+  .logo{font-family:"Montserrat",Arial,sans-serif; font-weight:800; color:var(--cyan); text-decoration:none; font-size:1.1rem}
+  .nav ul{display:flex; gap:22px; list-style:none; margin:0; padding:0}
+  .nav ul a{color:var(--text); text-decoration:none; font-size:.95rem; font-weight:500}
+  .nav ul a:hover{color:var(--cyan)}
+
+  /* =========== HERO ================= */
+  .hero{padding:56px 0 36px}
+  .hero .wrap{display:grid; grid-template-columns:1fr 220px; gap:32px; align-items:center}
+  .eyebrow{color:var(--violet); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:.8rem; margin-bottom:10px}
+  .hero h1{font-size:clamp(2rem,5vw,3.2rem); font-weight:800; margin-bottom:14px}
+  .hero h1 span{color:var(--cyan)}
+  .hero p.lead{color:var(--muted); font-size:1.15rem; max-width:560px}
+  .btns{display:flex; flex-wrap:wrap; gap:12px; margin-top:22px}
+  .btn{display:inline-block; padding:10px 20px; border-radius:999px; font-weight:700; font-size:.95rem; text-decoration:none; border:2px solid var(--cyan); color:var(--cyan)}
+  .btn.fill{background:var(--cyan); color:var(--bg)}
+  .btn:hover{background:var(--violet); border-color:var(--violet); color:var(--bg)}
+  .headshot{width:220px; aspect-ratio:1/1; border-radius:28px; border:2px solid var(--violet); background:var(--card); overflow:hidden; position:relative}
+  .headshot img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover}
+  .headshot::before{content:"Headshot"; position:absolute; inset:0; display:grid; place-items:center; color:var(--violet); font-weight:700; font-size:.85rem}
+
+  /*  GRID  */
+  .grid{display:grid; grid-template-columns:repeat(12,1fr); gap:16px; padding-bottom:16px}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:24px}
+  .card h2{font-size:1.15rem; text-transform:uppercase; letter-spacing:.06em; color:var(--cyan); margin-bottom:14px}
+  .card.alt h2{color:var(--violet)}
+  .card h3{font-size:1rem; color:var(--text); margin:16px 0 6px}
+  .card h3:first-of-type{margin-top:0}
+  .card p, .card li{color:#CBD5E1}
+  .span-12{grid-column:span 12} .span-8{grid-column:span 8} .span-7{grid-column:span 7}
+  .span-5{grid-column:span 5} .span-4{grid-column:span 4} .span-6{grid-column:span 6}
+  .section-title{grid-column:span 12; margin:28px 0 0; font-size:1.5rem}
+  .section-title small{display:block; color:var(--muted); font-family:"Roboto",Arial,sans-serif; font-weight:400; font-size:.95rem; margin-top:4px}
+  section[id], .card[id]{scroll-margin-top:72px}
+
+  /* chips */
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin:0 0 4px; padding:0; list-style:none}
+  .chips li{border:1px solid var(--violet); border-radius:999px; padding:3px 12px; font-size:.85rem; color:var(--text)}
+  .goals{margin:0; padding-left:3.5em}
+  .cert{margin:0; padding-left:3.5em}
+
+  /* project w/h/h */
+  .why-how dt{font-family:"Montserrat",Arial,sans-serif; font-weight:700; color:var(--text); margin-top:14px}
+  .why-how dt:first-child{margin-top:0}
+  .why-how dd{margin:4px 0 0; color:#CBD5E1}
+
+  /* media */
+  figure{margin:0}
+  .media{position:relative; width:100%; background:repeating-linear-gradient(45deg,#0F172A,#0F172A 10px,#16213a 10px,#16213a 20px); border:1px solid var(--line); border-radius:12px; overflow:hidden; aspect-ratio:16/10}
+  .media img,.media iframe,.media video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border:0}
+  .media::after{content:"Add image"; position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:.85rem; z-index:0}
+  .media img,.media iframe,.media video{z-index:1}
+  figcaption{font-size:.85rem; color:var(--muted); margin-top:8px; line-height:1.45}
+  .gallery{display:grid; grid-template-columns:1.5fr 1fr; gap:14px}
+  .gallery .big{grid-row:span 2}
+  .gallery .big .media{aspect-ratio:4/3.1}
+
+  /* versions */
+  .version .media{margin-bottom:12px}
+  .badge{display:inline-block; font-size:.75rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--bg); background:var(--cyan); border-radius:999px; padding:2px 10px; margin-bottom:10px}
+  .card.alt .badge{background:var(--violet)}
+  .version h3{margin-top:0 !important; font-size:1.05rem}
+  .kv{margin:10px 0 0; font-size:.95rem}
+  .kv b{color:var(--text)}
+
+  /* reflection */
+  .refl{display:grid; grid-template-columns:repeat(2,1fr); gap:20px 28px}
+  .refl h3{color:var(--text); margin-top:0 !important}
+
+  footer{border-top:1px solid var(--line); margin-top:40px; padding:28px 0 40px; color:var(--muted); text-align:center; font-size:.9rem}
+  footer a{margin:0 10px}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:820px){
+    .hero .wrap{grid-template-columns:1fr}
+    .headshot{width:160px; order:-1}
+    .span-8,.span-7,.span-5,.span-4,.span-6{grid-column:span 12}
+    .gallery{grid-template-columns:1fr}
+    .gallery .big{grid-row:auto}
+    .refl{grid-template-columns:1fr}
+    .nav ul{gap:14px}
+    .nav ul a{font-size:.85rem}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+
+<body>
+
+<!--  Navigation  -->
+<nav class="nav" aria-label="Page sections">
+  <div class="wrap">
+    <a class="logo" href="#top">LC.</a>
+    <ul>
+      <li><a href="#about">About Me</a></li>
+      <li><a href="#project">Project Overview</a></li>
+      <li><a href="#gallery">Past Projects</a></li>
+      <li><a href="#journey">Current Pogo Patrol Solution</a></li>
+      <li><a href="#reflection">Reflection</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!--  HERO  -->
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Capstone ePortfolio</div>
+      <h1>Hi, I'm <span>Lucas Cheater</span>.</h1>
+      <p class="lead">I'm a UBCO engineering student focused on expanding my understanding of RF theory and IoT systems. Explore my UBCO capstone project, the journey behind it, and what it has taught me.</p>
+      <div class="btns">
+        <a class="btn fill" href="#project">View my project</a>
+        <a class="btn" href="#reflection">Read my reflection</a>
+      </div>
+    </div>
+    <div class="headshot">
+      <img src="./Content/Head.jpg" alt="Headshot of Lucas Cheater" onerror="this.remove()">
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<div class="grid">
+
+  <!--  ABOUT ME  -->
+  <section class="card span-8" id="about">
+    <h2>About Me</h2>
+    <h3>Who Am I</h3>
+
+    <p>I am an electrical engineering student at UBCO hoping to build my career in the aviation or automotive industry. Since 2022 I have been working in the aviation industry performing routine aircraft maintenance at KF Aerospace and repairing aviation communication devices at Skytrac. Outside of work and school I spend a majority of my time outdoors hiking, camping, and biking.</p>
+    <h3>My Academic Journey</h3>
+    <p>I started my post-secondary journey by enrolling into the Electronic Engineering Technology program at Okanagan College in 2021. During my diploma, my passion for electronics grew as I advanced within the program. After graduating with my diploma from Okanagan College in 2023, I bridged to UBCO to further my education. In 2025, I decided to gain more applicable experience in the electronics industry by taking a gap year and working as an Electronics Engineering Technician at Skytrac. My time at Skytrac allowed me to develop a greater understanding of the aviation and electronics industry. I found it very inspiring and valuable to see the different paths people took to achieve their careers.</p>
+    <h3>What Motivates Me</h3>
+    <p>A majority of my inspiration and motivation sprouts from my family. My mom was always an excellent role model growing up. Seeing her raise me and my 5 siblings while being in school made anything seem possible. Growing up I also got to see all my brothers and sisters become successful by building careers out of their passions and it makes me incredibly proud. Everything from my sister working toward hydrogen as an alternative fuel for combustion motors to my brother becoming an Aircraft Maintenance Engineer has inspired and motivated me to build a career from my passions. </p>
+  </section>
+
+  <aside class="card alt span-4" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills, Certifications &amp; Goals</h2>
+    <h3>Skills</h3>
+    <ul class="chips">
+      <li>Soldering</li>
+      <li>Altium</li>
+      <li>Cadence AWR</li>
+      <li>Fabrication</li>
+      <li>Teamwork</li>
+      <li>Communication</li>
+    </ul>
+    <h3>Certifications</h3>
+    <ul class="cert">
+      <li>Amateur Radio Certification</li>
+      <li>IPC J-STD-001 Certification </li>
+      <li>IPC-A-610 Certification </li>
+      <li>Forklift Operator Certification</li>
+      <li>Boom/Scissor Lift Operator Certification</li>
+    </ul>
+    <h3>Career Goals</h3>
+    <ul class="goals">
+      <li>Begin a career involving RF design or IoT systems</li>
+      <li>Obtain my P.Eng. Designation</li>
+    </ul>
+  </aside>
+
+ <!--  Past Projects  -->
+  <section class="card alt span-7" id="gallery">
+    <h2>Past Projects</h2>
+    <div>
+    <h4>Power Supply - Okangan College</h4>
+      <figure class="big">
+        <div class="media">
+          <img src="./Content/PSU Showcase.gif" alt="PSU Enclosure Animation" onerror="this.remove()">
+        </div>
+        <figcaption>At the end of the first year at Okanagan College I applied my knowledge by designing and fabricating a power supply. This project introduced me to 3D modelling and expanded my knowledge on microcontroller programming, PCB design, and PCB fabrication.</figcaption>
+      </figure>
+
+    <h4>BC Coil Winder - Okangan College</h4>
+      <figure>
+        <div>
+          <img src="./Content/BC Coil Winder.gif" alt="BC Coil Winder Animation" onerror="this.remove()">
+        </div>
+        <figcaption>During my final year of the diploma, I was heavily invested in my teams capstone project, where we designed and built what we called "The BC Coil Winder". This device assisted with electronic project prototyping by creating homemade inductors. At the end of the project, we had created a device where the user could input their known inductor parameters, and the device would calculate their unknown variables and produce an inductor within a 10% inductance tolerance range.</figcaption>
+      </figure>
+
+<h4>Project Scarlit</h4>
+      <figure>
+        <div>
+          <img src="./Content/ENGR_320_Motor_Assembly.gif" alt="ENGR 320 Motor" onerror="this.remove()">
+        </div>
+        <figcaption>In my second third semester at UBCO, I enrolled in am Electromechanical Devices course where we made electric motors and presented our process to the class. Within this project I was tasked with the motor design, assembly, troubleshooting, and the speed monitoring circuit. At the end of the course we successfully made an electric motor with additional deliverables (Speed monitoring circuit) that spun reliably up to 15,000RPM off a DeWalt 20V battery for several minutes with minimum vibrations. In an attempt to achieve more style points, the load for the motor was a propeller with a mounted LED. Unfortunately this scope creep was the main flaw in our design as the propeller or LED/3V battery was the first thing to break in our stress tests.</figcaption>
+      </figure>
+    </div>
+
+
+  </section>
+
+  <!--  PROJECT OVERVIEW  -->
+  <section class="card span-5" id="project">
+    <h2>Project Overview</h2>
+    <h3 style="font-size:1.2rem">Pogo Patrol (Group I29B)</h3>
+    <p>Debris detection and classification system for lake environments</p>
+    <dl class="why-how">
+      <dt>Project Background</dt>
+      <dd>Okanagan Lake is considered the deadliest lake in British Columbia, and The City of Kelowna's ongoing development of a public pool built inside the lake raises concerns for the safety of swimmers. To reduce the risk of injury within the swimming area, we are designing a system that notifies lifeguards of debris entering the swimming area.</dd>
+      <dt>What We've Accomplished</dt>
+      <dd>Although a final design has not been established, we are exploring options for potential sensing devices and researching how the various systems can be implemented together to notify the on-site staff. We have recently obtained a camera that can be powered via PoE that we can test over the winter break. Additionally, we are working to obtain a sonar sensor array from a Canadian company to help with our research.</dd>
+      <dt>How Our Team Operates</dt>
+      <dd>Members of the Pogo Patrol meet weekly for at least an hour to discuss the upcoming deliverables, delegate tasks, brainstorm, and plan for future design development. Brainstorming is a crucial step in our design process, often our meetings are completely dedicated toward generating new ideas. Brainstorming is typically done in person where we are all free to write ideas and our understanding on a whiteboard.</dd>
+    </dl>
+  </section>
+
+
+
+  <!--  Possible Soln  -->
+  <h2 class="section-title" id="journey">Current Pogo Patrol Solutions
+    <small>Our current top three solutions that will be proposed to our client</small>
+  </h2>
+
+
+  <article class="card version span-4">
+    <span class="badge">Solution 1</span>
+    <div class="media"><img src="./Content/solution1_perimeter_sonar.gif" alt="Perimeter Sonar GIF" onerror="this.remove()"></div>
+    
+    <p class="kv"><b>Rationale:</b> Before our team was invited to work with the City of Kelowna, the City had previously proposed a physical net to keep debris out of the swimming area. The main concern with this solution is that swimmers can get entangled in the net. The virtual net notifies staff that debris has entered the swimming area and gives a very general location of the debris. The virtual net is a lowcost replacement to the physical net.</p>
+  </article>
+
+  <article class="card alt version span-4">
+    <span class="badge">Solution 2</span>
+    <div class="media"><img src="./Content/solution2_interior_sonar_tracking.gif" alt="Interior Sonar Tracking" onerror="this.remove()"></div>
+    <p class="kv"><b>Rationale:</b> The idea behind the interior sonar solution is that once the debris enters the swimming area, it will notify the lifeguard and update the staff with the location of the debris until it is no longer detected. It will likely use object tracking with sonar imaging to classify the object between hazardous and non-hazardous, however machine learning is still being explored as a potential object classification method. Solution 2 is still a moderately low budget with increased costs due to the additional sensors required</p>
+  </article>
+
+  <article class="card version span-4">
+    <span class="badge">Solution 3</span>
+    <div class="media"><img src="./Content/solution3_integrated_system.gif" alt="Integrated System" onerror="this.remove()"></div>
+    <p class="kv"><b>Rationale:</b> Solution 3 is the combination of Solution 1 and Solution 2 with the addition of a camera mounted on the shore to assist with object identification and tracking. This model will use sonar imaging and object tracking for underwater classification and tracking, then it will use machine learning for classifying and locating surface level debris. The implementation of the camera allows the opportunity to include security to the public pool. When the pool is closed, the sonar system can go offline and the camera can remain online to alert security of trespassers. The cost of solution 3 is significantly larger than the cost of solution 1 or 2 as there is an increase in the number of sonar sensor arrays used and the implementation of the camera.</p>
+  </article>
+
+  <!--  REFLECTION  -->
+  <section class="card alt span-12" id="reflection">
+    <h2>Reflection</h2>
+    <div class="refl">
+      <div>
+        <h3>Learning Process</h3>
+        <p>The greatest skill I have developed throughout the Capstone course is communicating with our client. This is a skill that by no means is fully developed (if it ever will be), but with every client interaction I can tell that my team and I are becoming more professional and more comfortable. Looking back at our first client meeting, we were quiet, nervous, and had no idea what to expect. Now, after several client interactions, we have communicated our ideas more efficiently, and have asked far better questions at each client meeting. Our client is very understanding of our situation as capstone students and is very patient with our learning process and even provides us with valuable advice and areas where we can improve. <br><br> As mentioned previously, my communications skills are still nowhere close to what I think they should be as an engineer. I believe that the ability to portray your ideas to people with varying skills, experience, and perspectives is crucial to being a successful engineer. Additionally, the ability to understand what your client or team members are trying to achieve is an important attribute every engineer should have. I plan to continue developing these skills by stepping out of my comfort zone and working in more groups (even for assignments and projects that are submitted individually).</p>
+      </div>
+      <div>
+        <h3>Personal Growth</h3>
+        <p>My confidence in myself and the confidence I have in my teammates has dramatically improved since the beginning of this course. Throughout my post-secondary education, I have primarily worked alone and gotten solo feedback. However, being in a team for such an involved project, I have learnt to trust and have confidence in myself and my teammates work. I first started gaining confidence in my teammates after our first deliverable where we internally assigned research topics to each member where we would later present our findings to each other. The depth and completeness of some of the research topics surprised me completely, specifically Ishadaih's research on different sonar sensors we could use. I have also thought of myself as a decent presenter. However, the increase of confidence in myself and my team improved my presentation skills.</p>
+      </div>
+      <div>
+        <h3>Broader impact of the project</h3>
+        <p>Brainstorming solutions and features for our project, we prioritized swimmer safety, since swimmers benefit most from the project. from the implementation of our project. However, during the research portion of our project, we noticed there is little to no data for the lake conditions. If there is additional time near the end of the project, the client would like us to implement a system that collects valuable data and store it for further analysis. This data can include lake water levels, temperature, current speed, and debris density. The data can be used for future projects and data to increase the safety of Okanagan Lake.<br><br>
+
+One of the main concerns of the project is the environmental effects produced as a by-product of our project. With safety as a number 1 priority we have to consider the risk involved with swimmers hitting the device and injuring themselves. To reduce the risk of injury we are entertaining the idea of a breakaway enclosure. Although this will reduce the risk of injury within the swimming area, it does increase the environmental impact of the device as it can sink or float away and will need to be replaced. Solutions to this problem are still being explored.<br><br>
+
+Another concern is the ethical effects involved with using a camera in a public pool. There are regulations to prevent harm from occurring in the event that our video is intercepted during transmission (end-to-end encryption). However, there is still a concern of having cameras connected to a network in public.</p>
+      </div>
+      <div>
+        <h3>The role of a professional engineer in society</h3>
+        <p>Specifically with this project, I have learned that even each decision within a project that you work on as an engineer can impact a wide range of people both positively or negatively. Having public safety as a number 1 concern, we have to brainstorm as many possible outcomes that can occur and ensure that there is as little to no risk involved to public safety. This has even included how the system operates when the area is not open to the public as the safety of trespassers is still considered public safety.</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<!--  FOOTER  -->
+<footer>
+  <div class="wrap">
+    <a href="mailto:Lucas.Cheater3@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/lucas-cheater/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://docs.google.com/document/d/1wPfBvD3ltfdA-NASwENxRutPJiY02o1WAKAi3JQJKkk/edit?usp=sharing" target="_blank" rel="noopener">Resume</a>
+    <p style="margin-top:14px">Claude AI was used in the making of this website to generate website visuals<br><br>&copy; 2026 Lucas Cheater</p>
+  </div>
+</footer>
+
+</body>
+</html>
